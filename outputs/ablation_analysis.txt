@@ -1,0 +1,112 @@
+=================================================================
+  ABLATION STUDY — DETAILED ANALYSIS
+  Multimodal Vietnamese Fake News Detection
+=================================================================
+
+1. OVERVIEW
+-----------------------------------------------------------------
+This ablation study evaluates three model configurations on
+identical train/val/test splits to isolate the contribution
+of each modality:
+
+  • Text-Only  : PhoBERT encoder (768-d) → MLP Classifier
+  • Image-Only : CLIP visual encoder (512-d) → MLP Classifier
+  • Multimodal : PhoBERT + CLIP → Concat (1280-d) → MLP Classifier
+
+Dataset  : 274 samples (137 Fake / 137 Real) — balanced 50/50
+Split    : Train 191 / Val 41 / Test 42
+Optimizer: AdamW  LR=2e-5  Batch=16  Max Epochs=15  Patience=5
+
+
+2. RESULTS TABLE — TEST SET
+-----------------------------------------------------------------
+  Metric            Text-Only   Image-Only   Multimodal        Best
+  --------------------------------------------------------------
+  Accuracy           0.8095       0.5000       0.8571 ✓      0.8571
+  F1 Macro           0.8056       0.3333       0.8558 ✓      0.8558
+  F1 Fake            0.8333       0.6667       0.8696 ✓      0.8696
+  F1 Real            0.7778       0.0000       0.8421 ✓      0.8421
+  Precision          0.8370       0.2500       0.8706 ✓      0.8706
+  Recall             0.8095       0.5000       0.8571 ✓      0.8571
+  AUC-ROC            0.9615       0.6281       0.9796 ✓      0.9796
+  --------------------------------------------------------------
+  Best Epoch              5             6             6
+
+
+3. CONFUSION MATRICES — TEST SET
+-----------------------------------------------------------------
+
+  Text-Only   (n=42)         Image-Only  (n=42)         Multimodal  (n=42)
+  TP=20  FP= 7               TP=21  FP=21               TP=20  FP= 5
+  FN= 1  TN=14               FN= 0  TN= 0               FN= 1  TN=16
+
+  Fake detected correctly:
+    Text-Only  : 20/21  (95.2%)
+    Image-Only : 21/21  (100.0%)
+    Multimodal : 20/21  (95.2%)
+
+  Real detected correctly:
+    Text-Only  : 14/21  (66.7%)
+    Image-Only : 0/21  (0.0%)
+    Multimodal : 16/21  (76.2%)
+
+
+4. KEY FINDINGS
+-----------------------------------------------------------------
+
+  [1] Multimodal outperforms all unimodal baselines
+      • vs Text-Only  : F1 +5.02%  |  AUC +1.81%
+      • vs Image-Only : F1 +52.25%  |  AUC +35.15%
+
+  [2] Text modality is stronger than image modality
+      Text-Only F1=0.8056  vs  Image-Only F1=0.3333
+      -> Vietnamese linguistic patterns carry more discriminative signal than visual cues
+
+  [3] AUC-ROC = 0.9796 for Multimodal
+      -> Model correctly ranks a random Fake above a random Real
+         with 98.0% probability across all thresholds
+
+  [4] F1 Fake (≠ F1 Real) for Multimodal: Fake=0.8696  Real=0.8421
+      -> Balanced performance across both classes ✓
+
+
+5. MODALITY CONTRIBUTION ANALYSIS
+-----------------------------------------------------------------
+
+  Using Text-Only as baseline (F1 = 0.8056):
+    + Adding image modality : +5.02% F1  (+improvement)
+
+  Using Image-Only as baseline (F1 = 0.3333):
+    + Adding text modality  : +52.25% F1  (+improvement)
+
+  Conclusion: Both modalities contribute positively to multimodal fusion.
+  The Text-Only baseline (F1=0.8056) is the strongest unimodal model.
+  Multimodal fusion improves upon it by +5.02% F1.
+
+
+6. TRAINING CONVERGENCE
+-----------------------------------------------------------------
+
+  Variant        Best Epoch   Val F1    Val AUC   Converged
+  -------------------------------------------------------
+  Text-Only               5   0.7560    0.8952   Yes
+  Image-Only              6   0.3279    0.4143   Yes
+  Multimodal              6   0.8048    0.9214   Yes
+
+
+7. CONCLUSION
+-----------------------------------------------------------------
+
+  The multimodal model achieves the best performance across all
+  evaluation metrics, demonstrating that combining textual and
+  visual information is beneficial for Vietnamese fake news detection.
+
+  Final Test Results (Multimodal):
+    Accuracy  : 0.8571  (85.71%)
+    F1 Macro  : 0.8558  (85.58%)
+    AUC-ROC   : 0.9796  (97.96%)
+
+  These results confirm that the PhoBERT + CLIP fusion architecture
+  effectively leverages both modalities for improved classification.
+
+=================================================================

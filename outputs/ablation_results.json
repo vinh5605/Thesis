@@ -1,0 +1,65 @@
+{
+  "Text-Only": {
+    "val": {
+      "val_acc": 0.7561,
+      "val_f1": 0.756,
+      "val_auc": 0.8952,
+      "best_epoch": 5
+    },
+    "test": {
+      "accuracy": 0.8095,
+      "f1_macro": 0.8056,
+      "f1_fake": 0.8333,
+      "f1_real": 0.7778,
+      "precision": 0.837,
+      "recall": 0.8095,
+      "auc_roc": 0.9615,
+      "tp": 20,
+      "fp": 7,
+      "fn": 1,
+      "tn": 14
+    }
+  },
+  "Image-Only": {
+    "val": {
+      "val_acc": 0.4878,
+      "val_f1": 0.3279,
+      "val_auc": 0.4143,
+      "best_epoch": 6
+    },
+    "test": {
+      "accuracy": 0.5,
+      "f1_macro": 0.3333,
+      "f1_fake": 0.6667,
+      "f1_real": 0.0,
+      "precision": 0.25,
+      "recall": 0.5,
+      "auc_roc": 0.6281,
+      "tp": 21,
+      "fp": 21,
+      "fn": 0,
+      "tn": 0
+    }
+  },
+  "Multimodal": {
+    "val": {
+      "val_acc": 0.8049,
+      "val_f1": 0.8048,
+      "val_auc": 0.9214,
+      "best_epoch": 6
+    },
+    "test": {
+      "accuracy": 0.8571,
+      "f1_macro": 0.8558,
+      "f1_fake": 0.8696,
+      "f1_real": 0.8421,
+      "precision": 0.8706,
+      "recall": 0.8571,
+      "auc_roc": 0.9796,
+      "tp": 20,
+      "fp": 5,
+      "fn": 1,
+      "tn": 16
+    }
+  }
+}
